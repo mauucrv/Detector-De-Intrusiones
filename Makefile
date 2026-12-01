@@ -18,7 +18,7 @@ help:
 	@echo "  test         Ejecutar todos los tests con pytest"
 	@echo "  lint         Ejecutar linter (ruff)"
 	@echo "  lint-fix     Ejecutar linter con auto-fix"
-	@echo "  pipeline     Ejecutar el pipeline completo (notebooks 00-03)"
+	@echo "  pipeline     Ejecutar el pipeline completo (notebooks 00-05)"
 	@echo "  clean        Limpiar archivos temporales y caches"
 
 ## install: Instalar el paquete con dependencias de producción
@@ -52,6 +52,10 @@ pipeline:
 	jupyter nbconvert --to notebook --execute notebooks/02_feature_engineering_and_preprocessing.ipynb --output 02_feature_engineering_and_preprocessing.ipynb
 	@echo "--- Paso 03: Entrenamiento y Evaluación ---"
 	jupyter nbconvert --to notebook --execute notebooks/03_model_training_and_evaluation.ipynb --output 03_model_training_and_evaluation.ipynb
+	@echo "--- Paso 04: Patrones de Tráfico y Calidad de Datos ---"
+	jupyter nbconvert --to notebook --execute notebooks/04_traffic_patterns_and_data_quality.ipynb --output 04_traffic_patterns_and_data_quality.ipynb
+	@echo "--- Paso 05: Lectura de Resultados del Modelo ---"
+	jupyter nbconvert --to notebook --execute notebooks/05_model_results_reading.ipynb --output 05_model_results_reading.ipynb
 	@echo "=== Pipeline Completado ==="
 
 ## clean: Limpiar archivos temporales
